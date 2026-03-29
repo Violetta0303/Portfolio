@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hailin Weng - Portfolio</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg-soft: #fafafa;
+            --border: #f0f0f0;
+            --text: #1a1a1a;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --accent: #000000;
+            --accent-light: #f5f5f5;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0a0a0a;
+                --bg-soft: #151515;
+                --border: #2a2a2a;
+                --text: #f5f5f5;
+                --text-secondary: #cccccc;
+                --text-tertiary: #888888;
+                --accent: #ffffff;
+                --accent-light: #2a2a2a;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 80px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--text-tertiary);
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 13px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 80px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .section:nth-of-type(1) { animation-delay: 0.1s; }
+        .section:nth-of-type(2) { animation-delay: 0.2s; }
+        .section:nth-of-type(3) { animation-delay: 0.3s; }
+        .section:nth-of-type(4) { animation-delay: 0.4s; }
+        .section:nth-of-type(5) { animation-delay: 0.5s; }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            color: var(--text);
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 28px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .education-item:hover {
+            border-color: var(--text-tertiary);
+            background: var(--accent-light);
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .education-school {
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .education-date {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            white-space: nowrap;
+        }
+
+        .education-degree {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .education-score {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .skill-category {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            border-color: var(--text-tertiary);
+            background: var(--accent-light);
+        }
+
+        .skill-title {
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .skill-items {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 32px;
+            padding: 24px;
+            border-left: 3px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .experience-item:hover {
+            border-left-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .experience-title {
+            font-weight: 500;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .experience-company {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .experience-date {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            white-space: nowrap;
+        }
+
+        .experience-details {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .experience-details.show {
+            display: block;
+        }
+
+        .experience-bullet {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .experience-bullet:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            border-color: var(--text-tertiary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .project-title {
+            font-weight: 500;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .project-date {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            white-space: nowrap;
+        }
+
+        .project-tech {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .project-description {
+            display: none;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-description.show {
+            display: block;
+        }
+
+        .project-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project-description li {
+            margin-bottom: 8px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .project-description li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            opacity: 0.7;
+        }
+
+        /* Certifications */
+        .cert-item {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+
+        .cert-item:hover {
+            border-color: var(--text-tertiary);
+            background: var(--accent-light);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 60px;
+            border-top: 1px solid var(--border);
+            color: var(--text-tertiary);
+            font-size: 12px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-4px);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 24px;
+            }
+
+            .header h1 {
+                font-size: 36px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-link {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .education-header,
+            .experience-header,
+            .project-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .scroll-top {
+                bottom: 24px;
+                right: 24px;
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Hailin Weng</h1>
+            <p>AI Engineer | Full-Stack Developer</p>
+            <div class="contact-links">
+                <a href="https://github.com/Violetta0303" class="contact-link" target="_blank">
+                    <span>🔗</span> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/violetta-weng/" class="contact-link" target="_blank">
+                    <span>💼</span> LinkedIn
+                </a>
+                <a href="mailto:ViolettaWeng@gmail.com" class="contact-link">
+                    <span>✉️</span> Email
+                </a>
+                <a href="tel:+44-7536402838" class="contact-link">
+                    <span>📱</span> +44(0)7536402838
+                </a>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section">
+            <h2 class="section-title">Education</h2>
+            <div id="education-container"></div>
+        </div>
+
+        <!-- Skills -->
+        <div class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid" id="skills-container"></div>
+        </div>
+
+        <!-- Experience -->
+        <div class="section">
+            <h2 class="section-title">Experience</h2>
+            <div id="experience-container"></div>
+        </div>
+
+        <!-- Projects -->
+        <div class="section">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid" id="projects-container"></div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="section">
+            <h2 class="section-title">Certifications</h2>
+            <div id="certs-container"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Last Updated: January 2026 | Built with HTML, CSS, and jQuery</p>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script>
+        // Portfolio Data
+        const portfolioData = {
+            education: [
+                {
+                    school: "University of Manchester",
+                    degree: "MSc Advanced Computer Science (Artificial Intelligence)",
+                    period: "Sept 2024 - Nov 2025",
+                    score: "Average Score: 71.17/100"
+                },
+                {
+                    school: "Queen's University Belfast",
+                    degree: "BSc Computer Science",
+                    period: "Sept 2022 - Jun 2024",
+                    score: "First Class Honor"
+                },
+                {
+                    school: "Guangdong University of Technology",
+                    degree: "BSc Computer Science",
+                    period: "Sept 2020 - May 2022",
+                    score: "GPA: 3.57/5.0 (Average Score: 85.65)"
+                }
+            ],
+            skills: [
+                {
+                    title: "Core AI / ML",
+                    items: "Python, Machine Learning, Deep Learning, NLP, LLMs, PyTorch, Scikit-learn, NumPy, LangChain, Milvus, RAG, Agent, Skills, OpenClaw"
+                },
+                {
+                    title: "Data Engineering",
+                    items: "SQL, Pandas, FastAPI, Docker, Kubernetes, CI/CD, RESTful APIs"
+                },
+                {
+                    title: "Programming",
+                    items: "Python, Java, C++, JavaScript"
+                },
+                {
+                    title: "Other Tools",
+                    items: "Git, Linux, Cloud (AWS / GCP)"
+                },
+                {
+                    title: "Languages",
+                    items: "English (Proficient), Mandarin (Native), Southern Min (Native), Cantonese (Conversational)"
+                }
+            ],
+            experience: [
+                {
+                    title: "AI Application Engineer",
+                    company: "Baidu Inc.",
+                    period: "Sept 2025 - Nov 2025",
+                    bullets: [
+                        "Developed LLM-powered applications based on Baidu ERNIE Bot via the Qianfan Large Model Platform, integrating conversational AI into enterprise knowledge and search workflows.",
+                        "Implemented production-grade RAG pipelines with document ingestion, semantic chunking, embedding generation, and vector search (Milvus/FAISS) to enable knowledge-grounded responses and reduce hallucinations.",
+                        "Designed AI agent workflows using LangChain orchestration and tool-calling, enabling multi-step reasoning tasks such as retrieval, summarisation, and automated report generation.",
+                        "Built scalable Python/FastAPI inference services integrating LLM APIs, vector retrieval, and automated LLM evaluation pipelines for prompt optimisation and response quality monitoring."
+                    ]
+                },
+                {
+                    title: "C++ Game Developer & Narrative Designer",
+                    company: "JadeBlok Ltd.",
+                    period: "Jul 2023 - Dec 2023",
+                    bullets: [
+                        "Collaborated with developers, designers, and narrative teams to implement gameplay logic and story-driven features, improving cross-team delivery efficiency in a fast-paced development cycle.",
+                        "Utilised Unreal Engine with C++ and Blueprint to implement core gameplay systems, including character movement logic, interactive dialogue UI modules, and scene-level interactions."
+                    ]
+                },
+                {
+                    title: "Full-Stack (Java) Developer",
+                    company: "Lootom Telcovideo Network (Wuxi) Co.,Ltd",
+                    period: "Jan 2023 - Sept 2023",
+                    bullets: [
+                        "Developed a full-stack web application using Java (Spring Boot, MyBatis), MySQL, and front-end technologies to support public notice issuance and application approval workflows.",
+                        "Integrated role-based access and process automation to reduce manual handling and improve system reliability.",
+                        "Streamlined internal approval processes and information dissemination, improving operational efficiency."
+                    ]
+                }
+            ],
+            projects: [
+                {
+                    title: "Multimodal RAG System",
+                    tech: "Python, FastAPI, Milvus, VLM, SQLAlchemy, LangChain",
+                    period: "May 2025 – Aug 2025",
+                    description: [
+                        "Designed and deployed a production-oriented multimodal RAG system covering the full ML lifecycle, from data ingestion and embedding to retrieval, LLM inference, and API deployment.",
+                        "Implemented dual-mode PDF extraction (rule-based for speed, VLM-based for accuracy) and intelligent cross-page text chunking to improve document understanding.",
+                        "Enabled more accurate and efficient knowledge retrieval from complex documents, demonstrating how RAG systems can support real-world decision-making and enterprise knowledge management."
+                    ],
+                    github: "https://github.com/Violetta0303"
+                },
+                {
+                    title: "Relation Extraction with BiLSTM and R-BERT",
+                    tech: "Python, PyTorch, GloVe, TF-IDF",
+                    period: "Jan 2025 – Mar 2025",
+                    description: [
+                        "Developed a two-stage framework to evaluate BiLSTM and R-BERT architectures for relation extraction on the SemEval 2010 dataset.",
+                        "Optimised NLP pipelines, achieving 75.22% accuracy and 0.86 Macro-F1 through model comparison and feature tuning.",
+                        "Improved structured information extraction from unstructured text, demonstrating applicability to downstream tasks such as knowledge graph construction."
+                    ],
+                    github: "https://github.com/Violetta0303"
+                },
+                {
+                    title: "SPARQL-Based Knowledge Extraction from DBpedia",
+                    tech: "SPARQL, Python, RDF",
+                    period: "Sept 2024 – Oct 2024",
+                    description: [
+                        "Developed SPARQL queries to extract and integrate structured knowledge from DBpedia and align it with the Mondial dataset.",
+                        "Designed rule-based entity alignment methods to improve cross-dataset consistency and support efficient knowledge graph querying."
+                    ],
+                    github: "https://github.com/Violetta0303"
+                },
+                {
+                    title: "Multi-Task Learning of Objects and Parts",
+                    tech: "Python, PyTorch",
+                    period: "Sept 2023 – May 2024",
+                    description: [
+                        "Developed a multi-task CNN in PyTorch for joint object and attribute classification, enabling shared feature learning across related visual recognition tasks.",
+                        "Evaluated and fine-tuned architectures including AlexNet, VGG, and ResNet, benchmarking against single-task baselines."
+                    ],
+                    github: "https://github.com/Violetta0303"
+                },
+                {
+                    title: "Microservices for Student Engagement",
+                    tech: "Google Cloud, AWS RDS, Docker, Kubernetes, CI/CD",
+                    period: "Oct 2023 – Dec 2023",
+                    description: [
+                        "Designed and deployed four independent microservices (Flask, Spring Boot, Express, PHP FaaS) to support modular analytics and system scalability.",
+                        "Implemented cloud orchestration with Rancher and Google Cloud Functions, integrating AWS RDS and a PHP reverse proxy for frontend access."
+                    ],
+                    github: "https://github.com/Violetta0303"
+                },
+                {
+                    title: "Sustainopoly",
+                    tech: "Java, Maven, SQL, Git",
+                    period: "Sept 2022 – Mar 2023",
+                    description: [
+                        "Developed a sustainable 'Monopoly'-style simulation game addressing real-world urban challenges in Govan, including housing, sustainability, and community resources.",
+                        "Implemented authentication, interactive UI, task-based gameplay, animations, and game lifecycle logic.",
+                        "Used game-based simulation to raise awareness of urban sustainability issues."
+                    ],
+                    github: "https://github.com/Violetta0303"
+                }
+            ],
+            certifications: [
+                {
+                    title: "MySQL 8.0 Database Developer",
+                    issuer: "Oracle Certified Professional & Professional Database Administrator"
+                }
+            ]
+        };
+
+        // Render Functions
+        function renderEducation() {
+            const html = portfolioData.education.map(edu => `
+                <div class="education-item">
+                    <div class="education-header">
+                        <div>
+                            <div class="education-school">${edu.school}</div>
+                            <div class="education-degree">${edu.degree}</div>
+                            <div class="education-score">${edu.score}</div>
+                        </div>
+                        <div class="education-date">${edu.period}</div>
+                    </div>
+                </div>
+            `).join('');
+            $('#education-container').html(html);
+        }
+
+        function renderSkills() {
+            const html = portfolioData.skills.map(skill => `
+                <div class="skill-category">
+                    <div class="skill-title">${skill.title}</div>
+                    <div class="skill-items">${skill.items}</div>
+                </div>
+            `).join('');
+            $('.skills-grid').html(html);
+        }
+
+        function renderExperience() {
+            const html = portfolioData.experience.map((exp, idx) => `
+                <div class="experience-item" data-index="${idx}">
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">${exp.title}</div>
+                            <div class="experience-company">${exp.company}</div>
+                        </div>
+                        <div class="experience-date">${exp.period}</div>
+                    </div>
+                    <div class="experience-details" id="exp-${idx}">
+                        ${exp.bullets.map(bullet => `<div class="experience-bullet">${bullet}</div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+            $('#experience-container').html(html);
+
+            // Add click handlers
+            $('.experience-item').on('click', function() {
+                const idx = $(this).data('index');
+                $(`#exp-${idx}`).toggleClass('show');
+                $(this).toggleClass('expanded');
+            });
+        }
+
+        function renderProjects() {
+            const html = portfolioData.projects.map((proj, idx) => `
+                <div class="project-card" data-index="${idx}">
+                    <div class="project-header">
+                        <div class="project-title">${proj.title}</div>
+                        <div class="project-date">${proj.period}</div>
+                    </div>
+                    <div class="project-tech">${proj.tech}</div>
+                    <div class="project-description" id="proj-${idx}">
+                        <ul>
+                            ${proj.description.map(desc => `<li>${desc}</li>`).join('')}
+                        </ul>
+                        ${proj.github ? `
+                            <div class="project-links">
+                                <a href="${proj.github}" target="_blank" class="project-link">
+                                    🔗 View on GitHub
+                                </a>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+            $('#projects-container').html(html);
+
+            // Add click handlers
+            $('.project-card').on('click', function() {
+                const idx = $(this).data('index');
+                $(`#proj-${idx}`).toggleClass('show');
+            });
+        }
+
+        function renderCertifications() {
+            const html = portfolioData.certifications.map(cert => `
+                <div class="cert-item">
+                    <strong>${cert.title}</strong><br>
+                    ${cert.issuer}
+                </div>
+            `).join('');
+            $('#certs-container').html(html);
+        }
+
+        // Scroll to top button
+        $(window).on('scroll', function() {
+            if ($(this).scrollTop() > 400) {
+                $('#scrollTop').addClass('show');
+            } else {
+                $('#scrollTop').removeClass('show');
+            }
+        });
+
+        $('#scrollTop').on('click', function() {
+            $('html, body').animate({scrollTop: 0}, 'slow');
+        });
+
+        // Initialize
+        $(document).ready(function() {
+            renderEducation();
+            renderSkills();
+            renderExperience();
+            renderProjects();
+            renderCertifications();
+        });
+    </script>
+</body>
+</html>
